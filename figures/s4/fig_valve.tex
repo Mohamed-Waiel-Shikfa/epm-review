@@ -1,0 +1,15 @@
+% Fig. s4-e: valve blocking pressure vs energy per state change; sources in caption
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=0.64\columnwidth, xmode=log, ymode=log,
+  xlabel={Energy per state change (mJ)}, ylabel={Blocking pressure (kPa)},
+  xmin=3, xmax=2000, ymin=8, ymax=2500, tick label style={font=\scriptsize}, label style={font=\scriptsize}, clip=false]
+\addplot[only marks, mark=pentagon*, mark size=2.4pt, color=cGreen] coordinates {(10,415) (47,146) (15.3,1010) (600,320)};
+\addplot[only marks, mark=pentagon, mark size=2.4pt, color=cGreen, thick] coordinates {(6.6,25) (50,15)};
+\node[font=\tiny, anchor=north east] at (axis cs:9,400) {Leps};
+\node[font=\tiny, anchor=north west] at (axis cs:55,135) {Moran};
+\node[font=\tiny, anchor=south east] at (axis cs:14,1150) {Ntella};
+\node[font=\tiny, anchor=south west] at (axis cs:650,330) {Wang};
+\node[font=\tiny, anchor=north] at (axis cs:6.6,22) {Gholizadeh};
+\node[font=\tiny, anchor=north] at (axis cs:55,13) {McDonald};
+\end{axis}
+\end{tikzpicture}

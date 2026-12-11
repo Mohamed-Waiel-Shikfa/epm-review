@@ -1,0 +1,39 @@
+% Fig. s4-b: requirement map. Values in data/applications.csv and the text of Section V.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.35cm, y descriptions at=edge left},
+  width=0.385\textwidth, height=0.32\textwidth, xmode=log, ymode=log,
+  ymin=3e-5, ymax=1e5, tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  ytick={1e-4,1e-2,1,1e2,1e4}, clip=true]
+\nextgroupplot[xlabel={Holding force (N)}, ylabel={Interval between state changes (s)},
+  xmin=0.2, xmax=3000, xtick={1,10,100,1000}]
+\addplot[draw=none, fill=cGrey!30] coordinates {(0.2,1e-4) (3000,1e-4) (3000,1e-2) (0.2,1e-2)} -- cycle;
+\node[font=\scriptsize, text=cGrey!70!black, anchor=south west] at (axis cs:0.25,1.3e-4) {EPM saves energy above this band};
+\draw[cGrey, dashed] (axis cs:0.2,3e3) -- (axis cs:3000,3e3);
+\node[font=\scriptsize, text=cGrey!70!black, anchor=north west] at (axis cs:0.25,2.5e3) {interval not reported};
+\addplot[only marks, mark=*, mark size=2pt, color=cBlue] coordinates {(1.5,29.8)};
+\addplot[only marks, mark=o, mark size=2pt, color=cBlue, thick] coordinates {(88.4,0.16)};
+\addplot[only marks, mark=square*, mark size=2pt, color=cVerm] coordinates {(380,12)};
+\addplot[only marks, mark=square*, mark size=2pt, color=cVerm] coordinates {(82.2,2e4) (316,2e4) (535,2e4) (147,2e4) (416,2e4) (1200,2e4)};
+\addplot[only marks, mark=*, mark size=2pt, color=cBlue] coordinates {(1.14,2e4) (14.6,2e4) (2.16,2e4)};
+\addplot[only marks, mark=o, mark size=2.4pt, color=cPurple, thick] coordinates {(0.43,7.1e-3) (25,0.1)};
+\addplot[only marks, mark=diamond*, mark size=2.6pt, color=cOrange] coordinates {(0.5,120) (20.6,2e4)};
+\node[font=\scriptsize, anchor=west, inner sep=2pt] at (axis cs:1.5,29.8) {Zhang UAV};
+\node[font=\scriptsize, anchor=west, inner sep=2pt] at (axis cs:88.4,0.16) {Tosun};
+\node[font=\scriptsize, anchor=east, inner sep=2pt] at (axis cs:380,12) {Leuthard};
+\node[font=\scriptsize, anchor=west, inner sep=2pt] at (axis cs:0.5,120) {Tugwell};
+\node[font=\scriptsize, anchor=west, inner sep=2pt] at (axis cs:0.43,7.1e-3) {Strasnick};
+\node[font=\scriptsize, anchor=east, inner sep=2pt] at (axis cs:25,0.1) {Pechhacker};
+\nextgroupplot[xlabel={Blocking pressure (kPa)}, xmin=10, xmax=2500, xtick={10,100,1000}, ytick=\empty]
+\addplot[draw=none, fill=cGrey!30] coordinates {(10,1e-4) (2500,1e-4) (2500,1e-2) (10,1e-2)} -- cycle;
+\node[font=\scriptsize, text=cGrey!70!black, anchor=south west] at (axis cs:12,1.3e-4) {EPM saves energy above};
+\draw[cGrey, dashed] (axis cs:10,3e3) -- (axis cs:2500,3e3);
+\addplot[only marks, mark=pentagon*, mark size=2.4pt, color=cGreen] coordinates {(25,8.5) (320,9.5) (146,0.2)};
+\addplot[only marks, mark=pentagon, mark size=2.4pt, color=cGreen, thick] coordinates {(1010,1.2e-3)};
+\node[font=\scriptsize, anchor=west, inner sep=2pt] at (axis cs:25,8.5) {Marchese};
+\node[font=\scriptsize, anchor=south, inner sep=2pt] at (axis cs:320,12) {Wang};
+\node[font=\scriptsize, anchor=north, inner sep=2pt] at (axis cs:146,0.12) {Moran};
+\node[font=\scriptsize, anchor=south east, inner sep=2pt] at (axis cs:1010,2e-3) {Ntella};
+\end{groupplot}
+\node[font=\scriptsize, anchor=north west, align=left, text width=0.8\textwidth] at ($(group c1r1.south west)+(0,-0.9cm)$) {%
+ \textcolor{cBlue}{$\bullet$} modular robots\quad \textcolor{cVerm}{$\blacksquare$} climbing\quad \textcolor{cPurple}{$\circ$} haptics, gravity compensation\quad \textcolor{cOrange}{$\blacklozenge$} medical, release\quad \textcolor{cGreen}{pentagons}: valves\quad filled: interval reported or derived; hollow: maximum switching rate};
+\end{tikzpicture}

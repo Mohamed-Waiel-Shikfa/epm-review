@@ -1,0 +1,28 @@
+\begin{tikzpicture}[
+  box/.style={draw=black!70, rounded corners=2pt, minimum width=24mm, minimum height=10mm, align=center, font=\footnotesize, fill=cSky!20},
+  heat/.style={box, fill=cVerm!15},
+  tag/.style={font=\scriptsize\itshape, align=center, text=black!75},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (a) at (0,0) {Drive circuit\\ $C$, $R$, $L$, switch};
+\node[box] (b) at (3.4,0) {Coil current\\ $i(t)$};
+\node[box] (c) at (6.8,0) {Field in magnet\\ $H(\mathbf r,t)$};
+\node[box, fill=matSemi!25] (d) at (10.2,0) {Magnet state\\ $M,B$ (history)};
+\node[box] (e) at (13.6,0) {Gap flux\\ $\Phi_\mathrm{g}$};
+\node[box, fill=matHard!25] (f) at (17.0,0) {Force $F$,\\ torque $\tau$};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
+\node[box, fill=cYellow!30] (g) at (8.5,-2.1) {Eddy currents\\ (shielding, loss)};
+\draw[arr, <->] (c) -- (g); \draw[arr, <->] (d) -- (g);
+\node[heat] (h) at (3.4,-2.1) {Joule heat,\\ temperature $T$};
+\draw[arr] (b) -- (h);
+\draw[arr, dashed] (h.north west) to[bend left=25] (a.south east);
+\draw[arr, dashed] (h.east) to[bend right=12] (d.south west);
+\node[tag] at (5.3,-0.95) {$B_\mathrm{r}(T),H_\mathrm{c}(T)$};
+\node[tag] at (0,1.1) {RLC / SPICE\\ \S\ref{sec:s2:drive}};
+\node[tag] at (3.4,1.1) {circuit + coil $L(i)$\\ \S\ref{sec:s2:closed}, \S\ref{sec:s2:drive}};
+\node[tag] at (6.8,1.1) {magnetostatics, FEM\\ \S\ref{sec:s2:fem}};
+\node[tag] at (10.2,1.1) {Preisach, JA, load lines\\ \S\ref{sec:s2:hyst}};
+\node[tag] at (13.6,1.1) {magnetic circuit\\ \S\ref{sec:s2:circuit}};
+\node[tag] at (17.0,1.1) {closed forms, Maxwell stress\\ \S\ref{sec:s2:closed}};
+\node[tag] at (12.9,-2.1) {transient FEM\\ \S\ref{sec:s2:eddy}};
+\node[tag] at (0.9,-2.1) {adiabatic $\Delta T$, SPICE\\ \S\ref{sec:s2:eddy}};
+\end{tikzpicture}

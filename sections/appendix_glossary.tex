@@ -1,0 +1,183 @@
+\section{Glossary, Symbols and Units}\label{app:glossary}
+This appendix collects, in one place, every technical term defined in the text, the symbols and SI units used throughout, and conversions for the CGS units that much of the older magnet literature uses. Material property values are in Tables~\ref{tab:s1:materials} and~\ref{tab:s3:mat}.
+
+\subsection{Glossary}
+{\footnotesize
+\newcommand{\gterm}[1]{\par\noindent\hangindent=1em\hangafter=1\textbf{#1}.\ }\setlength{\parskip}{1pt}
+\gterm{Adiabatic heating}Temperature rise computed without heat loss, valid for millisecond pulses [$\Delta T$ (K)].
+\gterm{Air gap (lift-off)}The distance between magnet and steel surface, for example due to paint or rust; holding force drops quickly with it.
+\gterm{alnico}Aluminum-nickel-cobalt-iron magnet alloy with high remanence, low coercivity, and good heat tolerance.
+\gterm{Ampere-turns}Product of coil turns and current; sets the magnetic field the coil produces [$NI$, A].
+\gterm{Anhysteretic curve}Idealized magnetization curve without pinning losses [$M_\mathrm{an}$ (A/m)].
+\gterm{Anneal}Heat treatment that orders the crystal structure of a material [\si{\celsius}].
+\gterm{Back-EMF}Voltage induced in a coil by changing flux, used to sense the state of a magnet without a sensor [V].
+\gterm{Blank holder (deep drawing)}The clamp that presses a sheet of metal flat while a punch draws it into a die, to prevent wrinkles.
+\gterm{Blocking pressure}The highest pressure a closed valve stops (kPa).
+\gterm{Break-even time}Holding time beyond which an electromagnet has used more energy than an EPM switch [$T_\mathrm{b}$, s].
+\gterm{Capacitor discharge}Charging a capacitor slowly and dumping it through the coil in one short pulse [E = $CV^2/2$].
+\gterm{Characteristic length}A single number for device size, here the cube root of the bounding-box volume [$L$, mm].
+\gterm{Coercivity}The reverse field needed to erase a magnet's magnetization; high means hard to demagnetize [$H_\mathrm{c}$, $H_\mathrm{cJ}$ (intrinsic), $H_\mathrm{cB}$ (normal), A/m].
+\gterm{Connector (EPM role)}The part that joins two bodies; here a magnet that can be switched on to hold and off to release.
+\gterm{CoPt ($L1_0$)}Cobalt-platinum alloy in an ordered crystal phase that gives a high-coercivity magnetic film; electroplated for micro-devices.
+\gterm{Curie temperature}Temperature above which a magnet loses its ferromagnetism [$T_\mathrm{C}$, \si{\celsius}].
+\gterm{Damping ratio}Ratio showing whether an RLC pulse rings ($<1$) or is smooth ($>1$) [$\zeta$].
+\gterm{Demagnetizing factor}Shape-dependent number between 0 and 1 giving the self-field $H_\mathrm{d}=-N_\mathrm{d}M$ of a magnet [$N_\mathrm{d}$].
+\gterm{Domain}Small region of a ferromagnet in which all atomic moments point the same way.
+\gterm{Duty cycle}Fraction of a repeating period during which a switch is on [\%].
+\gterm{Eddy current}Circulating current induced in a conductor by a changing field; wastes energy and slows flux changes.
+\gterm{Electromagnet}Coil, usually on an iron core, whose field exists only while current flows.
+\gterm{Electropermanent magnet (EPM)}A pair of magnets of similar remanence but very different coercivity, joined by soft iron, with a coil that reverses only the low-coercivity one; it holds with no power and switches with a current pulse.
+\gterm{Electroplating}Depositing metal from a solution with an electric current; used for CoPt films.
+\gterm{Energy product}Largest value of B times H on the demagnetization curve; measure of the field a magnet volume can deliver into a gap [$(BH)_\mathrm{max}$, J/m$^3$].
+\gterm{Failsafe (power-fail safe)}A design that stays in a safe state, here still attached, when power is lost.
+\gterm{FeCrCo}Iron-chromium-cobalt magnet alloy with moderate coercivity and high-temperature tolerance.
+\gterm{Ferrite magnet}Low-cost ceramic magnet with low remanence.
+\gterm{Finite element analysis (FEA)}Numerical field solution on a mesh of small elements.
+\gterm{Fixed magnet}The high-coercivity magnet in an EPM that the coil does not change (usually Nd-Fe-B).
+\gterm{Flex PCB}Printed circuit board made on a flexible film.
+\gterm{Force-to-weight ratio}Holding force divided by the device's own weight.
+\gterm{Freewheel (recovery) diode}Diode that lets coil current keep flowing after the switch opens.
+\gterm{Gravity compensation}An actuator that carries the weight of a load so the positioning actuator needs no steady force.
+\gterm{Halbach array}Arrangement of magnets whose fields add on one side and cancel on the other.
+\gterm{Haptic (display)}A device that produces touch sensations.
+\gterm{H-bridge}Four switches arranged so that current can pass through a load in either direction.
+\gterm{Hermaphroditic (genderless) connector}A connector whose two halves are identical, so any face can mate with any other face.
+\gterm{Holding force}Force needed to pull a magnet off its steel target [$F$, N].
+\gterm{Holding pressure}Holding force divided by contact (pole) area; bounded by $B^2/(2\mu_0)$ for a saturated pole [kPa].
+\gterm{Homogenization}Replacing a fine periodic structure by an effective material from a unit-cell calculation [$\mu^\mathrm{H}$, $B_\mathrm{r}^\mathrm{H}$].
+\gterm{Hysteresis loop}Plot of B (or J) against H over a full field cycle; the path out differs from the path back, which is the material's memory.
+\gterm{Hysteresis model}Equation or algorithm giving magnetization that depends on history.
+\gterm{Inductive power transfer}Sending power between two coils without contact.
+\gterm{Intrinsic coercivity}Larger reverse field that brings J to zero (the point where the domains actually flip) [$H_\mathrm{cJ}$, A/m].
+\gterm{Jamming}Making a loose collection (sheets, particles) suddenly rigid by pressing it together; here pressed together by magnetic force.
+\gterm{Jiles–Atherton model}Differential-equation hysteresis model of domain-wall pinning with five parameters [$M_\mathrm{s}$, $a$, $\alpha$, $k$, $c$].
+\gterm{Keeper}Soft iron piece that closes the flux path and carries the load.
+\gterm{Leakage flux}Flux that bypasses the gap through air between poles [$\Phi_\mathrm{leak}$ (Wb)].
+\gterm{Load line}Straight line $B=-\mu_0P_\mathrm{c}H$ set by the rest of the circuit; its crossing with the magnet's curve is the working point.
+\gterm{Magnetic charge model}Replace magnetization by fictitious pole charge on faces, $\sigma=\mathbf{J}\cdot\mathbf{n}$; gives exact forces for uniform magnets [$\sigma$ (T)].
+\gterm{Magnetic circuit}Closed path of flux through magnets, iron and gaps; analog of an electric circuit.
+\gterm{Magnetic equivalent circuit (MEC)}Lumped magnetic circuit of a machine.
+\gterm{Magnetic field strength}The field produced by currents (for example in a coil); how hard the outside world pushes on a material [$H$, A/m].
+\gterm{Magnetic flux density}Density of field lines actually passing through a region; sum of the applied and the material response, $B=\mu_0(H+M)$ [$B$, T].
+\gterm{Magnetic polarization}The material's own contribution to flux density, $J=\mu_0M$ [$J$, T].
+\gterm{Magnetization}Net magnetic moment per unit volume; the material's response [$M$, A/m].
+\gterm{Magnetization state (MS)}Remanence of a low-coercivity magnet as a fraction of its full value [\%].
+\gterm{Magnetizer}A pulsed circuit that magnetizes magnets after assembly.
+\gterm{Magnetorheological elastomer (MRE)}Soft rubber filled with magnetic particles whose stiffness or shape follows an applied field.
+\gterm{Magnetorheological (MR) fluid}Oil with iron particles that thickens to a paste in a magnetic field.
+\gterm{Magnetorquer}A coil or magnet on a satellite that turns it by pushing against Earth's magnetic field (dipole moment in A$\cdot$m²).
+\gterm{Maxwell stress}Force per area carried by a magnetic field across an interface, $B^2/(2\mu_0)$ [Pa].
+\gterm{Memory motor (VFMM)}Machine whose rotor magnets are magnetized in place by stator current pulses and keep that state.
+\gterm{Minor loop}Hysteresis loop traced inside the major loop when the field is not driven to saturation; a first-order reversal curve (FORC) is a family of such loops used to identify hysteresis models.
+\gterm{MOSFET / IGBT}Transistor switches used in the bridge; MOSFETs suit low voltage, IGBTs higher voltage and current.
+\gterm{Nd-Fe-B}Neodymium-iron-boron magnet: strongest common magnet, high coercivity, limited to roughly 100--150 \si{\celsius}.
+\gterm{NMR relaxometry}Measuring how fast magnetized nuclei relax, which needs a steady, uniform magnetic field.
+\gterm{Normal coercivity}Reverse field that brings B to zero [$H_\mathrm{cB}$, A/m].
+\gterm{ON/OFF ratio}Holding force ON divided by holding force OFF (or the corresponding flux, field, or moment ratio; always state which).
+\gterm{Partial magnetization}Intermediate magnetization state set by pulse amplitude or length.
+\gterm{Parylene}A thin protective polymer coating.
+\gterm{PDMS}Silicone rubber (polydimethylsiloxane) used as a binder for magnetic powder.
+\gterm{Perching}A flying robot attaching itself to a structure to stop and save power.
+\gterm{Permeance}Magnetic conductance of a path, inverse of reluctance [$P$ (H)].
+\gterm{Permeance coefficient}Dimensionless measure of how open the magnetic circuit is, $P_\mathrm{c}=l_\mathrm{m}A_\mathrm{g}/(l_\mathrm{g}A_\mathrm{m})$ [$P_\mathrm{c}$].
+\gterm{Pinch valve}A valve that closes a flexible tube by squeezing it from outside.
+\gterm{Pole piece}Soft-iron cap on a magnet end that spreads and guides its flux.
+\gterm{Post-assembly magnetization (PAM)}Magnetizing magnets already inside an assembly via nearby coils.
+\gterm{Preisach model}Magnetization as a weighted sum of many two-state relays (hysterons) with up/down thresholds.
+\gterm{Programmable matter}A collection of tiny modules that join, separate and rearrange to form different shapes or tools on command.
+\gterm{Recoil line}Nearly straight, reversible path followed when the field is reduced and re-applied from a working point.
+\gterm{Reluctance}Magnetic resistance of a flux path, length over (permeability $\times$ area) [$\mathcal{R}$ (1/H)].
+\gterm{Remanence}Flux density that remains when the applied field returns to zero [$B_\mathrm{r}$, T].
+\gterm{Residual force}Holding force that remains in the OFF state [N].
+\gterm{Resistivity}A material's resistance to current flow per unit length and area [µ$\Omega$$\cdot$m].
+\gterm{Retarder (eddy-current brake)}A brake in which a magnetic field induces currents in a metal rotor that resist its motion.
+\gterm{Reversible temperature coefficient}Fractional change of a property per degree that comes back on cooling [\%/\si{\celsius}].
+\gterm{Saturation}State in which one domain fills the piece and J cannot grow further [$J_\mathrm{s}$, T].
+\gterm{Saturation (of iron)}The flux density above which iron cannot carry more flux; sets the force ceiling of a keeper [$B_\mathrm{sat}$, T].
+\gterm{Screen printing}Pushing a paste through a patterned stencil onto a surface.
+\gterm{Self-demagnetization}Weakening of an alnico magnet by its own field when it is out of a closed flux path.
+\gterm{Self-disassembly}Forming a shape by letting modules in a block detach, rather than adding modules.
+\gterm{Self-reconfigurable (modular) robot}A robot built from identical bodies that rearrange their own connections to change shape.
+\gterm{Shape anisotropy}Preference of magnetization to lie along the long axis of an elongated particle.
+\gterm{Shear load}A force that slides two touching surfaces past each other, as opposed to a tensile (pull-apart) force.
+\gterm{Skin depth}Depth to which a fast-changing field penetrates a conductor before eddy currents screen it [$\delta$, m].
+\gterm{SLS (selective laser sintering)}3D printing that fuses powder layer by layer with a laser.
+\gterm{SmCo}Samarium-cobalt magnet: high coercivity, good heat tolerance, brittle.
+\gterm{Soft / semi-hard / hard magnet}Coercivity below $\sim$1 kA/m / tens to a few hundred kA/m / above $\sim$1 MA/m (alnico is semi-hard, sintered Nd-Fe-B is hard).
+\gterm{Specific adhesion}Holding force divided by the mass of the adhesion unit (N/kg).
+\gterm{Spinodal decomposition}Separation of an alloy into two phases on cooling without nucleation; forms the alnico nanostructure.
+\gterm{Stochastic self-assembly}Assembly that relies on random motion (drifting in water, shaking) to bring modules together, with latching when they meet.
+\gterm{SU-8}A photoresist used as a mold for electroplating.
+\gterm{Supercapacitor}A capacitor with very large capacitance (farads), used as a small energy reservoir [F].
+\gterm{Switchable magnet}The low-coercivity magnet in an EPM that the coil flips (usually alnico).
+\gterm{Switching energy}Electrical energy drawn from the source to flip the switchable magnet once [$E$, J].
+\gterm{Taxel}A tactile pixel, one raised or sunken element of a touch display.
+\gterm{Thyristor (SCR)}A switch that stays on until the current falls to zero; used in large magnetizers.
+\gterm{Time constant ($L/R$)}How fast current builds up in a coil of inductance $L$ and resistance $R$ [$\tau$, s].
+\gterm{Topology optimization}Algorithm that decides where material goes in a design domain.
+\gterm{TPU}Thermoplastic polyurethane, a flexible printable plastic.
+\gterm{Unit (base) cell}Smallest repeating piece of a periodic microstructure [$Y$].
+\gterm{Wire EDM}Cutting metal with a spark-eroding wire; used to shape small pole pieces.
+\gterm{Wobble stepper motor}A motor whose rotor rolls around a ring of stator poles, advancing a small step each time a pole is switched.
+\par}
+\subsection{Symbols and SI Units}
+Table~\ref{tab:app:symbols} lists the main symbols with their SI units and the range of values typical of the EPMs in this review. SI units are used throughout; $J=\muz M$ is the magnetic polarization in tesla, and a field strength may also be quoted as $\muz H$ in tesla.
+
+\begin{table}[!t]
+\centering
+\caption{Main symbols, SI units and typical EPM values.}
+\label{tab:app:symbols}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+Symbol & Quantity & SI unit & Typical in EPMs\\
+\midrule
+$H$ & magnetic field strength & A/m & coil field \SIrange{0.1}{1}{MA/m}\\
+$B$ & magnetic flux density & T & up to \SI{1.5}{T} in iron\\
+$M$ & magnetization & A/m & up to \SI{1}{MA/m}\\
+$J=\muz M$ & magnetic polarization & T & up to \SI{1.3}{T}\\
+$\muz$ & vacuum permeability & H/m & $4\pi\times10^{-7}$\\
+$\Br$ & remanence & T & 1.2 to 1.4 (alnico, Nd-Fe-B)\\
+$\Hcb$, $\Hcj$ & normal, intrinsic coercivity & A/m & $\sim$50 kA/m (alnico), $\sim$1 MA/m (Nd-Fe-B)\\
+$\BHmax$ & maximum energy product & J/m$^3$ & 40 to 400 kJ/m$^3$\\
+$\Nd$ & demagnetizing factor & -- & 0 to 1\\
+$P_\mathrm{c}$ & permeance coefficient & -- & 1 to 20\\
+$\Phi$ & magnetic flux & Wb & $\mu$Wb to mWb\\
+$\mathcal{R}$ & reluctance & 1/H & --\\
+$N$, $I$ & coil turns, current & --, A & 10 to 500 turns; 1 to 100 A\\
+$R$, $L$ & coil resistance, inductance & $\Omega$, H & 0.1 to 10 $\Omega$; $\mu$H to mH\\
+$C$, $V$ & capacitance, voltage & F, V & $\mu$F to F; 10 to 400 V\\
+$E$ & switching energy & J & mJ (mm) to kJ (lifters)\\
+$F$ & holding force & N & mN to kN\\
+$p$ & holding pressure & Pa & up to $\sim$\SI{230}{kPa} measured\\
+$\delta$ & skin depth & m & mm at kHz\\
+$\rho$ & electrical resistivity & $\Omega$\,m & 0.5 to 1.5 $\mu\Omega$\,m (magnets)\\
+$T_\mathrm{b}$ & break-even switching interval & s & ms (mm devices)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{CGS--SI Conversions}
+Much of the magnet and magnetizer literature reports CGS values. Table~\ref{tab:app:cgs} gives the conversions used in this review.
+
+\begin{table}[!t]
+\centering
+\caption{CGS to SI conversions used in this review.}
+\label{tab:app:cgs}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & CGS unit & SI equivalent\\
+\midrule
+Field strength $H$ & 1 Oe & $10^3/(4\pi)$ A/m $\approx$ 79.58 A/m\\
+Flux density $B$ & 1 G & $10^{-4}$ T\\
+Magnetization $M$ & 1 emu/cm$^3$ & $10^3$ A/m\\
+Energy product $\BHmax$ & 1 MGOe & $10^5/(4\pi)$ kJ/m$^3$ $\approx$ 7.958 kJ/m$^3$\\
+Magnetic moment & 1 emu & $10^{-3}$ A\,m$^2$\\
+Flux $\Phi$ & 1 Mx & $10^{-8}$ Wb\\
+Force & 1 kgf & 9.807 N\\
+Length & 1 in & 25.4 mm\\
+\bottomrule
+\end{tabular}
+\end{table}

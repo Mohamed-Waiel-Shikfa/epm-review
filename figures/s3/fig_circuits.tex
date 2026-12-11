@@ -1,0 +1,74 @@
+% Drive circuit topologies, side by side. Schematics are generic redrawings of the topologies named in the text.
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=0.8,transform shape,every node/.style={font=\scriptsize}]
+  \draw (0,3.3) to[V,l_=$V_\mathrm{s}$,invert] (0,0.3);
+  \draw (0,3.3) to[R,l=$R_\mathrm{c}$] (1.5,3.3) to[short,*-] (1.5,3.3);
+  \draw (1.5,3.3) to[C,l_=$C$,*-*] (1.5,0.3);
+  \draw (0,0.3) -- (1.5,0.3);
+  \draw (1.5,3.3) -- (2.4,3.3);
+  \draw (1.5,0.3) -- (2.4,0.3);
+  % bridge (drawn by hand for clarity)
+  \draw (2.4,3.3) -- (4.6,3.3);
+  \node[nmos,scale=0.7,anchor=D] (A) at (3.0,3.0) {};
+  \node[nmos,scale=0.7,anchor=D,xscale=-1] (B) at (4.6,3.0) {};
+  \draw (3.0,3.3) -- (A.D);
+  \draw (4.6,3.3) -- (B.D);
+  \node[nmos,scale=0.7,anchor=D] (C2) at (3.0,1.5) {};
+  \node[nmos,scale=0.7,anchor=D,xscale=-1] (D2) at (4.6,1.5) {};
+  \draw (A.S) -- (C2.D); \draw (B.S) -- (D2.D);
+  \draw (C2.S) -- (3.0,0.3) -- (4.6,0.3) -- (D2.S);
+  \draw (2.4,0.3) -- (3.0,0.3);
+  \draw (3.0,2.25) to[short,*-] (3.45,2.25) to[L] (4.15,2.25) to[short,-*] (4.6,2.25);
+  \node at (2.1,2.5) {$S_1$}; \node at (5.5,2.5) {$S_3$}; \node at (3.8,1.9) {coil};
+  \node at (2.1,1.0) {$S_2$}; \node at (5.5,1.0) {$S_4$};
+\end{tikzpicture}
+
+\small (a) Single capacitor, H-bridge
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=0.8,transform shape,every node/.style={font=\scriptsize}]
+  \draw (0,3.2) to[C,l_=$C_+$,*-*] (0,1.7);
+  \draw (0,1.7) to[C,l_=$C_-$,*-*] (0,0.2);
+  \draw (0,3.2) -- (0.8,3.2) node[above,pos=0.5] {$+V$};
+  \draw (0,0.2) -- (0.8,0.2) node[below,pos=0.5] {$-V$};
+  \node[nmos,scale=0.7,anchor=S] (P) at (1.6,2.65) {};
+  \node[nmos,scale=0.7,anchor=D] (N) at (1.6,0.75) {};
+  \draw (0.8,3.2) -- (1.6,3.2) -- (P.D);
+  \draw (0.8,0.2) -- (1.6,0.2) -- (N.S);
+  \draw (P.S) -- (1.6,1.7) -- (N.D);
+  \draw (0,1.7) -- (0.5,1.7) node[left,pos=0.2] {};
+  \draw (1.6,1.7) to[short,*-] (2.6,1.7) to[L,l=coil] (4.0,1.7);
+  \draw (4.0,1.7) -- (4.0,1.35) node[ground]{};
+  \draw (0,1.7) -- (0,1.35);
+  \draw (0,1.7) to[short,*-] (0,1.7);
+  \node at (2.15,2.95) {$S_+$}; \node at (2.15,0.45) {$S_-$};
+\end{tikzpicture}
+
+\small (b) Split-rail, bipolar pulses
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=0.74,transform shape,every node/.style={font=\scriptsize}]
+  \draw (0,2.9) to[L] (0,1.1);
+  \draw (0,2.9) -- (-0.4,2.9) -- (-0.4,1.1) -- (0,1.1);
+  \node[left] at (-0.45,2.0) {drive};
+  \node at (0,3.2) {$L_\mathrm{p}$};
+  \draw (1.0,2.9) to[L,mirror] (1.0,1.1);
+  \node at (1.0,3.2) {$L_\mathrm{s}$};
+  \node at (0.5,2.0) {$k$};
+  \draw (1.0,2.9) -- (1.7,2.9) node[rectangle,draw,minimum height=0.55cm,right,align=center]{rectifier};
+  \draw (3.0,2.9) -- (3.5,2.9) to[C,*-*] (3.5,1.1) -- (1.0,1.1);
+  \node[anchor=east] at (3.2,2.0) {SC};
+  \node[rectangle,draw,anchor=west,align=center,minimum height=2.2cm] (hb) at (4.0,2.0) {H-bridge\\+ timers};
+  \draw (3.5,2.9) -- (4.0,2.9) (3.5,1.1) -- (4.0,1.1);
+  \draw[->] (hb.east) -- ++(0.4,0) node[rectangle,draw,right,align=center] {EPM\\coil};
+  \draw[dashed,->] (0.5,0.4) -| (hb.south);
+  \node[anchor=north] at (2.4,0.35) {frequency shift sets state};
+\end{tikzpicture}
+
+\small (c) Wireless power and control
+\end{minipage}
+\caption{Drive circuits for built EPMs. (a) A charged capacitor is discharged through an H-bridge so that either current polarity can be sent through the coil; this is the topology of most devices in Table~\ref{tab:s3:drive}. (b) Two supply rails give a positive and a negative pulse with one switch each. (c) In the wireless microvalve of Abeywardana et al.~\cite{abeywardana_pulse_2017}, a small receiver coil charges a supercapacitor $C$ (SC) that supplies the pulses, and a shift of the drive frequency selects the state.}
+\label{fig:s3:circuits}
+\end{figure*}

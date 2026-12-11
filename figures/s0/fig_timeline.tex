@@ -1,0 +1,47 @@
+% Timeline of EPM research: surveyed publications per year (stacked bars, data/pubs_per_year.csv)
+% plus milestones (labels rotated above the axis). Milestone colors: modeling = green, device = blue,
+% application = vermilion, precursor = grey.
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=4.6cm,
+  ybar stacked, bar width=2.1pt,
+  xmin=1964, xmax=2027, ymin=0, ymax=20, ytick={0,5,...,20},
+  xtick={1965,1970,...,2025}, x tick label style={/pgf/number format/1000 sep={},font=\scriptsize},
+  y tick label style={font=\scriptsize},
+  ylabel={Surveyed papers per year}, ylabel style={font=\footnotesize},
+  xlabel={Year}, xlabel style={font=\footnotesize},
+  axis x line*=bottom, axis y line*=left,
+  legend style={at={(0.02,0.97)},anchor=north west,font=\scriptsize,draw=none,fill=white,fill opacity=0.85,text opacity=1},
+  legend cell align=left, clip=false,
+]
+\addplot[fill=cBlue,draw=none] table[x=year,y=epm,col sep=comma]{data/pubs_per_year.csv};
+\addplot[fill=cOrange,draw=none] table[x=year,y=adj,col sep=comma]{data/pubs_per_year.csv};
+\addplot[fill=cGrey!60,draw=none] table[x=year,y=meth,col sep=comma]{data/pubs_per_year.csv};
+\legend{EPM devices and systems, Machines and magnetizers, Methods and materials}
+% milestones: \ms{year}{label}{color}
+\def\ms#1#2#3{\draw[#3,thin] (axis cs:#1,20.3) -- (axis cs:#1,21.3);
+  \node[#3,rotate=78,anchor=south west,font=\tiny,inner sep=1pt] at (axis cs:#1,21.3) {#2};}
+\ms{1969}{100 kJ capacitor magnetizer}{cGrey}
+\ms{1972}{Flux-cancelling EPM patent}{cGrey}
+\ms{1984}{Closed-form magnet forces}{cGreen}
+\ms{1986}{Jiles--Atherton; pulse-magnetizer FEM}{cGreen}
+\ms{1990}{Capacitor-discharge simulation}{cGreen}
+\ms{1995}{EPM large-gap suspension}{cVerm}
+\ms{2001}{Memory motor}{cGrey}
+\ms{2007}{Miche (switchable PM modules)}{cVerm}
+\ms{2010}{EPM thesis; Robot Pebbles}{cBlue}
+\ms{2011}{EPM soft-robot valves}{cVerm}
+\ms{2012}{82 N climbing foot; Milli-Motein}{cVerm}
+\ms{2015}{Continuously varying EPM}{cBlue}
+\ms{2016}{EP-Face; wireless microactuator}{cVerm}
+\ms{2018}{Batch-fabricated mm EPMs}{cBlue}
+\ms{2019}{Homogenized composite EPM}{cGreen}
+\ms{2020}{Kubits reconfiguration}{cVerm}
+\ms{2021}{Microfabricated CoPt EPM}{cBlue}
+\ms{2022}{Nanosatellite magnetorquer}{cVerm}
+\ms{2023}{Model-based flux control}{cGreen}
+\ms{2024}{Compliant EPMs; ISS thermal switch}{cBlue}
+\ms{2025}{4D-printed EPM; Magnecko}{cBlue}
+\ms{2026}{Switchable-polarity EPM}{cBlue}
+\end{axis}
+\end{tikzpicture}

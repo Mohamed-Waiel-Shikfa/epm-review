@@ -1,0 +1,53 @@
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{I}{magine} a magnet the size of a grain of rice that holds two thousand times its own weight, lets go when told to, and draws no power at all while it holds. Then imagine the same principle scaled up to a lifting beam that carries a steel slab across a factory and keeps carrying it through a power cut. Both exist, and both are electropermanent magnets (EPMs): devices whose external magnetic field is switched on or off by a short current pulse and then stays where it was put, with no further energy, for as long as needed~\cite{knaian_electropermanent_2010,oliva_energy_2023}.
+
+The idea is simple to state. A permanent magnet holds for free but cannot be turned off; an electromagnet can be turned off but pays for every second it holds, and the payment is heat. An EPM sits between the two. It places a magnet that is easy to reverse, usually alnico, next to one that is very hard to reverse, usually sintered Nd-Fe-B, between soft-iron pole pieces, and wraps a coil around the easy one. A pulse of one polarity makes the two magnets point the same way and drives their flux out through a load; a pulse of the other polarity reverses only the easy magnet, so the flux circulates inside the device and the load is released (Section~\ref{sec:s1}). Table~\ref{tab:intro:compare} sets the three options side by side. The EPM wins whenever the load must be held for long periods and released rarely, whenever losing power must not drop the load, and, as Section~\ref{sec:s1} shows, increasingly as the device gets smaller, because the energy to switch scales with volume while the force scales with area~\cite{knaian_electropermanent_2010}.
+
+\begin{table}[t]
+\centering
+\caption{Three ways to make a switchable magnetic force. Typical values are those reported for the devices discussed in Sections~\ref{sec:s1}--\ref{sec:s4}; ranges are indicative, not limits.}
+\label{tab:intro:compare}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Permanent magnet & Electromagnet & Electropermanent magnet\\
+\midrule
+Power to hold & none & continuous ($I^2R$ heat) & none\\
+How it switches & mechanically (move, rotate, pry off) & current on/off & current pulse of either polarity\\
+Switching time & tens of ms to s (mechanism) & ms (coil time constant) & \SI{0.1}{ms} (mm devices) to about \SI{3}{s} (industrial lifters)~\cite{knaian_electropermanent_2010,oliva_energy_2023}\\
+After power loss & holds & releases & keeps last state\\
+Peak electrical power & none & moderate & about $10\times$ the electromagnet during the pulse~\cite{knaian_electropermanent_2010}\\
+Best when & never released & switched very often & held long, switched rarely; small sizes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Pulse-switched magnetic latches appeared in the ferreed telephone crosspoint switches of the early 1960s, patents for magnets that can be turned off by a coil followed in 1969 and 1972, and electropermanent clamping plates and lifting magnets have been sold for decades, as Knaian's historical survey~\cite{knaian_electropermanent_2010} and the lifting literature~\cite{ding_review_2020,shirazee_electropermanent_1995,oliva_energy_2023} recount. The modern burst of interest began in 2010, when Knaian's thesis showed that millimeter EPMs could serve as the connectors and actuators of programmable matter, and Gilpin et al.\ used them to make \SI{12}{mm} robot modules that latch, share power and talk through their magnets~\cite{knaian_electropermanent_2010,gilpin_robot_2010}. Since then EPMs have moved into soft-robot valves~\cite{marchese_soft_2011,moran_electropermanent_2024}, climbing robots~\cite{ward_design_2012,hong_agile_2022,leuthard_magnecko_2025}, surgical anchoring~\cite{tugwell_electropermanent_2015}, magnetorheological fluid control~\cite{mcdonald_modulation_2022,leps_low-power_2020}, satellites~\cite{eun_operational_2022}, haptic displays~\cite{strasnick_shiftio_2017} and reconfigurable antennas~\cite{pal_magnetically_2018}, and they have been microfabricated~\cite{wang_microfabricated_2021}, made compliant~\cite{johnson_compliant_2024} and 3D printed~\cite{tarabay_4d_2025}. Fig.~\ref{fig:intro:timeline} shows the timeline: of the 111 EPM device and system papers surveyed here, 105 appeared after 2010 and 56 after 2020.
+
+\begin{figure*}[t]
+\centering
+\input{figures/s0/fig_timeline}
+\caption{Electropermanent magnet research over time. Bars count the papers surveyed in this review per year, split into EPM devices and systems (blue), the adjacent literature on variable-flux machines and pulse magnetizers (orange), and methods and materials papers (gray). Labels mark milestones; their color gives the axis of this review they belong to: modeling (green), devices (blue), applications (vermilion), precursors from other fields (gray). Counts reflect this review's corpus, not the whole field; 2026 is a partial year.}
+\label{fig:intro:timeline}
+\end{figure*}
+
+\subsection{Why a Review Now}
+The literature has grown fast but in separate places. Robotics papers report holding forces and switching energies but rarely model the magnet. The electrical-machine community has spent two decades learning how to magnetize and demagnetize alnico and Nd-Fe-B in place with current pulses, in variable-flux ``memory'' motors~\cite{ostovic_memory_nodate,sakai_principle_2009,owen_review_2011,yang_recent_2018,fathi_review_2025} and in post-assembly magnetizing fixtures~\cite{jewell_simulation_1990,hsieh_post-assembly_2010,dorrell_post_2007}, which is the same physical problem an EPM designer faces. The magnetics community has mature hysteresis models~\cite{jiles_theory_1986,moree_review_2023,moree_review_2022} and closed-form force formulas~\cite{akoun_3d_1984,allag_3-d_2009,vokoun_magnetostatic_2009} that EPM papers seldom use. Existing reviews cover parts of this ground: switchable magnets for robots~\cite{tavakoli_switchable_2015}, permanent-magnet lifting~\cite{ding_review_2020}, variable-flux machines~\cite{owen_review_2011,noauthor_flux_2016,yang_recent_2018,charamba_variable_2024,badahdah_review_2024,fathi_review_2025}, flux estimation~\cite{beck_review_2025} and magnet or hysteresis models~\cite{moree_review_2023,moree_review_2022}. None of them follows the EPM as a device from first principles through modeling and construction to use, which is what this review sets out to do.
+
+\subsection{Scope, Method and Contributions}
+The review is built on a corpus of 224 works, of which 223 were read in full: every EPM device and application paper the author could identify, together with the method and adjacent-field papers that bear directly on EPM design. Each work was read for the same set of quantities: magnet materials and grades, geometry, coil, drive circuit, pulse, energy per switch, measured force and flux, thermal data, fabrication, models and their validation, and application requirements. Numbers quoted here were checked against the page of the source they come from; where a source contradicts itself (a table against its text, a figure against its abstract), we say so rather than choose silently. The extracted device, material and application data, each value with its source page, accompany this paper as supplementary data files.
+
+The contributions are fourfold. First, a ground-up account of EPM physics that a reader without a magnetics background can follow, ending with the scaling laws that decide where EPMs win (Section~\ref{sec:s1}). Second, a map of modeling methods from closed forms to coupled multiphysics, organized by the design question each one answers, including what the electrical-machine literature already knows about pulse magnetization (Section~\ref{sec:s2}). Third, a quantitative survey of built devices, with a common data set, material maps and a test of the scaling laws against measured devices (Section~\ref{sec:s3}). Fourth, a survey of applications organized by the role the EPM plays, with the requirements that decide when an EPM is the right choice (Section~\ref{sec:s4}). Section~\ref{sec:outlook} collects the open problems and proposes a common reporting standard, Section~\ref{sec:conclusion} concludes, and the Appendix gives a glossary, the symbols and units used throughout, and unit conversions. Fig.~\ref{fig:intro:map} shows how the four axes connect, and Fig.~\ref{fig:intro:gallery} shows what real devices look like across the scales covered.
+
+\begin{figure}[t]
+\centering
+\input{figures/s0/fig_map}
+\caption{Structure of this review. The four axes form a design loop: physics explains the switch, models predict it, devices measure it, and applications set the requirements that send the designer back to the physics. Section numbers in brackets.}
+\label{fig:intro:map}
+\end{figure}
+
+\input{figures/s0/fig_gallery}
+
+A note on words. Throughout, \emph{alnico} is the switchable (semi-hard) magnet and Nd-Fe-B the fixed (hard) one, because that pairing dominates the literature; where other materials take these roles (CoPt films, SmCo, ferrite, bonded composites), we name them. \emph{On} means flux leaves the device through its working face, \emph{off} that it circulates inside. Every technical term is defined at first use and collected in the glossary of Appendix~\ref{app:glossary}, which a reader new to magnetics may want to keep open alongside the text.

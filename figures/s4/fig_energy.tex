@@ -1,0 +1,39 @@
+% Fig. s4-d: (a) lifting energy vs hold time, (b) energy per state change vs holding force, (c) valves
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=1.35cm}, width=0.285\textwidth, height=0.36\textwidth,
+  tick label style={font=\scriptsize}, label style={font=\scriptsize}, title style={font=\scriptsize}, clip=true]
+\nextgroupplot[title={(a) Lifting magnet}, xlabel={Hold time (s)}, ylabel={Energy per activation (kWh)}, xmin=40, xmax=200, ymin=0, ymax=0.9, xtick={60,120,180}]
+\addplot[color=cVerm, mark=square*, thick] coordinates {(60,0.272) (120,0.544) (180,0.800)};
+\addplot[color=cBlue, mark=*, thick] coordinates {(60,0.060) (120,0.060) (180,0.060)};
+\addplot[color=cGreen, mark=triangle*, thick] coordinates {(60,0.040) (120,0.040) (180,0.040)};
+\node[font=\scriptsize, text=cVerm, anchor=south east] at (axis cs:195,0.5) {electromagnet};
+\node[font=\scriptsize, text=cBlue, anchor=south] at (axis cs:120,0.1) {EPM, two variants};
+\nextgroupplot[title={(b) Solid-contact systems}, xmode=log, ymode=log, xlabel={Holding force (N)}, ylabel={Energy per switch (J)}, xmin=0.03, xmax=3000, ymin=1e-3, ymax=60]
+\addplot[domain=0.03:3000, samples=2, draw=cGrey!60, dashed]{1e-3*x} node[pos=0.93, below, sloped, font=\scriptsize, text=cGrey, inner sep=1pt]{$F\cdot$1\,mm};
+\addplot[domain=0.03:3000, samples=2, draw=cGrey!60, dashed]{1e-4*x} node[pos=0.93, below, sloped, font=\scriptsize, text=cGrey, inner sep=1pt]{$F\cdot$0.1\,mm};
+\addplot[only marks, mark=*, mark size=2.2pt, color=cBlue] coordinates {(82.2,1.89) (88.4,2.5) (535.4,4.07) (14.6,0.3) (1.5,0.073) (20.6,0.1) (9.2,3.0) (0.0957,0.05) (0.22,0.0024) (4.4,0.005)};
+\addplot[only marks, mark=o, mark size=2.6pt, color=cBlue, thick] coordinates {(1000,15) (2.16,0.03) (0.045,0.01)};
+\node[font=\scriptsize, anchor=north east, inner sep=1pt] at (axis cs:70,1.6) {Ward};
+\node[font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:80,3.3) {Tosun};
+\node[font=\scriptsize, anchor=north, inner sep=1pt] at (axis cs:600,3.2) {Hong};
+\node[font=\scriptsize, anchor=east, inner sep=1pt] at (axis cs:850,15) {Li};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:18,0.33) {Wang};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:26,0.1) {Seren};
+\node[font=\scriptsize, anchor=east, inner sep=1pt] at (axis cs:7,3.0) {Zhang (MRE)};
+\node[font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:1.5,0.095) {Zhang (UAV)};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:2.7,0.03) {Gilpin};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:0.12,0.05) {Gaeta};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:0.065,0.0095) {M\"obes};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:0.3,0.0024) {Abeywardana};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:5.5,0.005) {Knaian};
+\nextgroupplot[title={(c) Valves}, xmode=log, ymode=log, xlabel={Energy per switch (mJ)}, ylabel={Blocking pressure (kPa)}, xmin=3, xmax=2000, ymin=8, ymax=2500]
+\addplot[only marks, mark=pentagon*, mark size=2.6pt, color=cGreen] coordinates {(10,415) (47,146) (15.3,1010) (600,320)};
+\addplot[only marks, mark=pentagon, mark size=2.6pt, color=cGreen, thick] coordinates {(6.6,25) (50,15)};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:12,415) {Leps};
+\node[font=\scriptsize, anchor=north west, inner sep=1pt] at (axis cs:55,135) {Moran};
+\node[font=\scriptsize, anchor=south east, inner sep=1pt] at (axis cs:14,1150) {Ntella};
+\node[font=\scriptsize, anchor=north east, inner sep=1pt] at (axis cs:500,300) {Wang};
+\node[font=\scriptsize, anchor=south west, inner sep=1pt] at (axis cs:7,30) {Gholizadeh};
+\node[font=\scriptsize, anchor=north, inner sep=1pt] at (axis cs:55,13) {McDonald};
+\end{groupplot}
+\end{tikzpicture}

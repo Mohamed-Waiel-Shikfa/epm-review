@@ -1,0 +1,18 @@
+% Fig. s1-d: scaling laws for a geometrically scaled parallel EPM at fixed pulse voltage (Knaian Table 3.2).
+% Exponents: F ~ L^2, E_switch ~ L^3, electromagnet holding power ~ L (Eq. 3.35 with g ~ L, ab ~ L^2, F ~ L^2),
+% break-even time T_b ~ L^2 (Table 3.2: pulse length, time constant). Anchor: 1 at L = 3.2 mm (F = 4.4 N, E = 5 mJ).
+\begin{tikzpicture}
+\begin{loglogaxis}[width=\columnwidth,height=0.78\columnwidth,
+  xlabel={Length scale $L/L_0$ ($L_0=\SI{3.2}{mm}$)},ylabel={Quantity relative to the \SI{3.2}{mm} device},
+  xmin=0.05,xmax=10,ymin=1e-4,ymax=1e3,grid=both,grid style={gray!20},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,at={(0.5,-0.24)},anchor=north,draw=gray!40},
+  legend cell align=left]
+ \addplot[cBlue,very thick,domain=0.05:10]{x^2}; \addlegendentry{holding force $F$ and break-even time $T_b$, $\propto L^{2}$}
+ \addplot[cVerm,very thick,domain=0.05:10]{x^3}; \addlegendentry{EPM switching energy $E\propto L^{3}$}
+ \addplot[black,thick,dotted,domain=0.05:10]{x}; \addlegendentry{electromagnet holding power $\propto L$}
+ \addplot[only marks,mark=*,mark size=2.2pt,black] coordinates {(1,1)};
+ \node[font=\scriptsize,anchor=north west,align=left] at (axis cs:1.15,0.55) {anchor: \SI{4.4}{N},\\ \SI{5}{mJ}};
+ \node[font=\scriptsize,anchor=north west,align=left,text=cGrey!80!black,fill=white,inner sep=1.5pt] at (axis cs:2.2,1.5e-3) {shrink $10\times$:\\ $F$ falls $10^2$,\\ $E$ falls $10^3$};
+\end{loglogaxis}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=5cm, xlabel={Capacitor energy drawn (J)}, ylabel={Gap flux density (mT)},
+  xmin=0, xmax=90, ymin=100, ymax=620, grid=both, grid style={black!10}, tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  nodes near coords, point meta=explicit, every node near coord/.append style={font=\scriptsize, anchor=north west, xshift=-1pt, yshift=-2pt},
+  nodes near coords={\pgfmathprintnumber{\pgfplotspointmeta}\,ms}, thick]
+\addplot[cBlue, mark=*] table[x=E, y=B, meta=d] {
+E B d
+5.18 191 7
+13.21 295 11
+21.12 376 15
+31.51 431 19
+42.49 469 23
+52.44 498 27
+66.08 522 31
+79.85 542 35
+};
+\end{axis}
+\end{tikzpicture}

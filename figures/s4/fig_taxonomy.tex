@@ -1,0 +1,30 @@
+% Fig. s4-a: taxonomy of EPM applications by role and domain (original)
+\begin{forest}
+  forked edges, for tree={fork sep=2.5pt,font=\footnotesize, grow'=east, draw=cGrey, rounded corners=1pt, inner sep=2pt,
+    l sep=5pt, s sep=1.5pt, anchor=west, edge={cGrey}, fill=white, align=left},
+  [{EPM\\application}, fill=matSoft, font=\footnotesize\bfseries
+    [{Connector}, fill=cBlue!15
+      [{Modular robots}, fill=cBlue!8]
+      [{Docking (UAV, fluid)}, fill=cBlue!8]
+      [{Surgical anchoring}, fill=cBlue!8]]
+    [{Adhesion}, fill=cVerm!15
+      [{Legged, wheeled climbers}, fill=cVerm!8]
+      [{Perching drones}, fill=cVerm!8]]
+    [{Holding and lifting}, fill=cOrange!25
+      [{Lifters and clamps}, fill=cOrange!12]
+      [{Blank holders, conveyors}, fill=cOrange!12]
+      [{Payload release}, fill=cOrange!12]]
+    [{Valve}, fill=cGreen!18
+      [{Soft-robot pneumatic}, fill=cGreen!8]
+      [{MR-fluid valves}, fill=cGreen!8]
+      [{Microfluidic valves}, fill=cGreen!8]]
+    [{Clutch, brake, stiffness}, fill=cSky!30
+      [{MR clutches, jamming}, fill=cSky!15]
+      [{Retarders, in-wheel clutch}, fill=cSky!15]
+      [{Vibration, gravity}, fill=cSky!15]]
+    [{Field source and actuator}, fill=cPurple!25
+      [{Haptics, tactile}, fill=cPurple!12]
+      [{Magnetorquer, NMR array}, fill=cPurple!12]
+      [{Antenna, microrobot drive}, fill=cPurple!12]]
+  ]
+\end{forest}

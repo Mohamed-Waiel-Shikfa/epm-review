@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth, height=6.4cm, xmin=-4, xmax=8, ymin=0.2, ymax=6.4,
+ xtick={-2,0,2,4,6}, xticklabels={10 ms,1 s,2 min,3 h,12 d}, xlabel={Compute time per design point (log scale)},
+ ylabel={Physics captured}, ytick={1,2,3,4,5,6}, yticklabels={force only,+circuit,+saturation,+hysteresis,+eddy,+heat},
+ tick label style={font=\scriptsize}, label style={font=\footnotesize}, grid=both, grid style={black!8}, y tick label style={font=\scriptsize},
+ every node/.style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\node[draw=matHard, thick, rounded corners=2pt] at (axis cs:-2.2,1.0) {closed forms};
+\node[draw=cBlue, thick, rounded corners=2pt] at (axis cs:-0.6,2.0) {magnetic circuit};
+\node[draw=cGreen, thick, rounded corners=2pt] at (axis cs:0.8,3.0) {homog. macro};
+\node[draw=cBlue, thick, rounded corners=2pt] at (axis cs:3.0,3.0) {static 2-D};
+\node[draw=cBlue, thick, rounded corners=2pt] at (axis cs:5.2,3.0) {static 3-D};
+\node[draw=cOrange, thick, rounded corners=2pt] at (axis cs:-0.8,4.0) {identified loop + load line};
+\node[draw=cOrange, thick, rounded corners=2pt] at (axis cs:3.7,4.0) {FEM + Preisach/JA};
+\node[draw=cVerm, thick, rounded corners=2pt] at (axis cs:4.8,5.0) {transient FEM + circuit};
+\node[draw=cVerm, thick, rounded corners=2pt] at (axis cs:-0.2,6.0) {SPICE circuit + thermal};
+\draw[->, black!50] (axis cs:3.0,3.3) -- (axis cs:3.6,3.75);
+\draw[->, black!50] (axis cs:3.9,4.3) -- (axis cs:4.6,4.75);
+\end{axis}
+\end{tikzpicture}

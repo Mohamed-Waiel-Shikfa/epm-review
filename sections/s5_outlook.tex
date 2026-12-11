@@ -1,0 +1,45 @@
+\section{Open Problems and Outlook}\label{sec:outlook}
+
+Fifteen years after EPMs entered robotics, the principle is well established. The field still lacks the engineering knowledge that would let a designer predict an EPM's performance before building it, compare it fairly with the alternatives, and trust it over years of use. This section collects the open problems that the four previous sections raised, grouped by axis, and closes with a reporting standard that would make the next generation of papers comparable.
+
+\subsection{Physics and Materials}
+The switching window between alnico and Nd-Fe-B is wide (Section~\ref{sec:s1}), but alnico is the only semi-hard magnet that most EPM designers use, and its weaknesses define the device: modest coercivity means the attracted keeper partly demagnetizes it in the on state~\cite{pechhacker_model-based_2023}, its loop is square enough that intermediate states are hard to hold, and its coercivity comes from a nanostructure that is only now being modeled from first principles~\cite{zhou_architecture_2014,won_micromagnetic_2021}. The memory-motor literature has begun to engineer low-coercivity magnets for exactly this kind of duty~\cite{abdel-mageed_modifying_2024,zhang_performance_2018,ibrahim_design_2015}, and lifting work has tried Fe-Cr-Co~\cite{than_energy-efficient_2026}. A systematic comparison of candidate semi-hard materials for EPMs (coercivity, squareness, temperature coefficient, cost, and the energy to reverse them) does not yet exist. Composites of hard and semi-hard powders, either printed or cast, open a second route in which the switching behavior is designed rather than bought~\cite{lee_asymptotic_2019,lee_topology_2020,johnson_compliant_2024,tarabay_4d_2025}; their weakness so far is low force, because the magnetic volume fraction is small.
+
+Partial magnetization deserves the same attention. Several groups set intermediate states by pulse length or amplitude~\cite{knaian_electropermanent_2010,ochoa-cardenas_design_2015-1,pechhacker_model-based_2023,wang_saturate-then-demagnetize_2025}, but how stable those states are against temperature, vibration and repeated loading has not been measured over long times.
+
+\subsection{Modeling}
+The modeling chain of Fig.~\ref{fig:s2:chain} is complete in pieces but has never been closed on one device: no published work couples the pulse circuit, hysteresis, eddy currents, force and temperature, and validates all of them on the same EPM (Section~\ref{sec:s2}). The pieces exist in neighboring fields, transient finite elements for magnetizers~\cite{kawase_analysis_2002,vanderheiden_nonlinear_1993}, Preisach and Jiles--Atherton models for permanent magnets~\cite{moree_review_2023,bergqvist_temperature-dependent_2014}, load-line models for EPMs~\cite{knaian_electropermanent_2010,pechhacker_model-based_2023}, so what remains is integration and validation. Three steps would close it: an openly documented benchmark EPM with measured loops of both magnets, pulse waveforms and force--gap curves; identification of hysteresis parameters from pulse data rather than slow quasi-static loops~\cite{glehn_pulsed-field_2018,bretchko_open-loop_2000}; and fast surrogate models, such as the homogenized composites of Lee et al.~\cite{lee_numerical_2025}, checked against that benchmark so that they can drive design optimization.
+
+\subsection{Devices}
+Three gaps stand out in the device survey (Section~\ref{sec:s3}). First, between about \SI{60}{mm} and the meter scale, few devices have measured rather than simulated forces, so the scaling laws that favor small EPMs are tested only at one end. The measured devices are consistent with force and switching energy both growing as about the 2.5th power of size, but their scatter is too large to tell the area law from the volume law. Second, the smallest EPMs lack integrated coils: the microfabricated device of Wang et al.\ is switched by an external field~\cite{wang_microfabricated_2021}, and compliant and printed EPMs still need a rigid external coil~\cite{johnson_compliant_2024,tarabay_4d_2025}. A batch process that deposits the coil with the magnets would turn the EPM into a true integrated component. Third, almost no paper reports cycle life, the drift of holding force over many on--off cycles, or the temperature reached under a pulse train; the long-hold test of Ward and Liu~\cite{ward_design_2012} and the contact oxidation noted by Knaian~\cite{knaian_electropermanent_2010} are rare exceptions. On the electrical side, the capacitor-discharge driver wastes most of its stored energy as heat in the coil; peak-current cutoff~\cite{pechhacker_model-based_2023}, sensorless timing~\cite{kato_sensorless_2024} and wireless delivery~\cite{abeywardana_pulse_2017,tseng_self-detachable_2022} point toward drives that spend only the energy the reversal needs.
+
+\subsection{Applications}
+Each application family in Section~\ref{sec:s4} ended with its own open problem, and they share a pattern. Connectors still trade tensile strength against shear strength and tolerance to dirt and misalignment. Climbing feet lose most of their force on painted, rough or corroded steel, and few papers measure it there. Industrial EPM lifters have been compared with electromagnets only in the laboratory, and large-gap loads and the heating of repeated pulses at tonne scale remain untested~\cite{oliva_energy_2023,oliva_energy_2022}. Valves are binary or slow, and proportional control relies on partial states that are hysteretic. Haptic and stiffness arrays need a way to switch many small EPMs without a pulse circuit for each. Medical and space systems are single demonstrations with little data on lifetime in the body or in orbit~\cite{tugwell_electropermanent_2015,eun_operational_2022,karahan_-orbit_2024}. Most of these papers also leave out how often the magnet is switched. That number decides the case for an EPM, because the EPM saves energy only when the interval between switches exceeds a break-even time that Knaian showed falls with size~\cite{knaian_electropermanent_2010}; a system paper that reports its duty cycle lets the reader check that the EPM was the right choice.
+
+\subsection{A Reporting Standard}
+Comparing the devices in this review was harder than it should have been, because papers measure force against different keepers and gaps, report energy as stored in the capacitor or delivered to the coil, and often mix simulated and measured values. Table~\ref{tab:outlook:report} proposes a minimum set of quantities, extending the checklist of Section~\ref{sec:s3}. None of them is expensive to measure, and together they would allow every new device to be placed on the maps of Section~\ref{sec:s3} without guesswork.
+
+\begin{table}[t]
+\centering
+\caption{Proposed minimum reporting set for EPM devices and systems.}
+\label{tab:outlook:report}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Quantity & Why it matters\\
+\midrule
+Magnet materials, grades, dimensions & sets the switching window and the stored flux\\
+Keeper material, thickness, finish; gap & force depends on them as much as on the magnet\\
+Force on and off, with trials and spread & gives the on/off ratio and its repeatability\\
+Coil turns, wire, $R$, $L$ & sets the current a given voltage can drive\\
+Pulse: peak current, width, polarity & tells whether the alnico was saturated\\
+Energy at the coil, $\int v\,i\,\mathrm{d}t$ & the true switching cost (not $\frac12CV^2$)\\
+Mass of magnets, coil, keeper, driver & enables force-per-mass comparisons\\
+Temperature after a pulse train & bounds the duty cycle\\
+Cycles before force changes by 5\,\% & lifetime\\
+Switching interval in the application & checks the break-even argument\\
+Simulated or measured, for every number & avoids mixing predictions with data\\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=3.1cm, y=3.0cm, font=\footnotesize]
+\draw[-{Stealth}] (-1.2,0) -- (0.18,0) node[right]{$H$};
+\draw[-{Stealth}] (0,-0.05) -- (0,1.12) node[above]{$B$};
+\draw[matHard, very thick] (-1.1,0) -- (0,1.0);
+\node[matHard, anchor=east] at (-0.62,0.62) {Nd-Fe-B};
+\draw[matSemi, very thick] (0,1.0) .. controls (-0.12,0.97) and (-0.25,0.85) .. (-0.30,0.45) .. controls (-0.31,0.25) and (-0.31,0.1) .. (-0.32,0);
+\node[matSemi, anchor=east] at (-0.33,0.88) {alnico};
+\draw[black!70] (0,0) -- (-0.30,0.78);
+\fill (-0.226,0.588) circle (1.4pt) node[below right=0pt and 1pt]{$P_1$};
+\draw[black!70, dashed] (0,0) -- (-0.12,0.15);
+\draw[black!70] (0,0) -- (-0.8,0.36);
+\fill (-0.58,0.26) circle (1.4pt) node[below=2pt]{$P_2$};
+\draw[cGrey, dotted, thick] (-0.226,0.588) -- (0.0,0.76);
+\draw[cGrey, dotted, thick] (-0.226,0.588) -- (-0.30,0.0);
+\node[cGrey, font=\scriptsize, anchor=west] at (0.02,0.80) {recoil line};
+\node[font=\scriptsize, anchor=north east] at (-0.5,-0.04) {Nd-Fe-B $-H_\mathrm{c}$};
+\node[font=\scriptsize, anchor=north west] at (-0.45,-0.04) {alnico $-H_\mathrm{c}$};
+\end{tikzpicture}

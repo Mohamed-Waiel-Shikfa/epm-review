@@ -1,0 +1,118 @@
+% Gallery of built-EPM topologies (original schematics). Inputs: preamble colors matHard/matSemi/matSoft/matCoil.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,
+  mag/.style={draw=black!70,line width=0.4pt},
+  hard/.style={mag,fill=matHard!75},
+  semi/.style={mag,fill=matSemi!70},
+  soft/.style={mag,fill=matSoft},
+  coil/.style={draw=matCoil!90!black,line width=0.9pt,dash pattern=on 1.6pt off 1pt},
+  mv/.style={-{Stealth[length=3pt]},line width=0.7pt,white},
+  fl/.style={-{Stealth[length=3pt]},line width=0.5pt,black!70},
+  ttl/.style={font=\scriptsize\bfseries,anchor=north west}]
+
+% (a) parallel bar EPM between pole pieces, keeper below
+\begin{scope}[shift={(0,0)}]
+  \node[ttl] at (-0.1,3.0) {(a) Parallel bars};
+  \draw[soft] (0.2,0.6) rectangle (0.8,1.9);           % left pole piece
+  \draw[soft] (3.8,0.6) rectangle (4.4,1.9);           % right pole piece
+  \draw[hard] (0.8,1.25) rectangle (3.8,1.9);          % fixed bar
+  \draw[semi] (0.8,0.6) rectangle (3.8,1.25);          % switchable bar
+  \draw[coil] (1.3,0.45) rectangle (3.3,2.05);
+  \draw[mv] (1.4,1.575) -- (3.2,1.575);
+  \draw[mv] (1.4,0.925) -- (3.2,0.925);
+  \draw[soft] (0.2,-0.15) rectangle (4.4,0.35);        % keeper
+  \draw[fl] (0.5,0.55) .. controls (0.5,0.2) .. (0.9,0.1) -- (3.7,0.1) .. controls (4.1,0.2) .. (4.1,0.55);
+  \node[font=\tiny,anchor=north] at (2.3,-0.2) {ON: both bars point the same way};
+\end{scope}
+
+% (b) axisymmetric: fixed core, switchable ring, steel caps
+\begin{scope}[shift={(6.0,0)}]
+  \node[ttl] at (-0.1,3.0) {(b) Axisymmetric};
+  \draw[soft] (0.3,1.85) rectangle (4.1,2.2);          % top cap
+  \draw[soft] (0.3,0.6) rectangle (4.1,0.95);          % bottom cap
+  \draw[semi] (0.5,0.95) rectangle (1.3,1.85);         % ring left
+  \draw[semi] (3.1,0.95) rectangle (3.9,1.85);         % ring right
+  \draw[hard] (1.3,0.95) rectangle (3.1,1.85);         % core
+  \draw[coil] (0.3,0.9) rectangle (0.5,1.9);
+  \draw[coil] (3.9,0.9) rectangle (4.1,1.9);
+  \draw[mv] (2.2,1.1) -- (2.2,1.7);
+  \draw[mv] (0.9,1.1) -- (0.9,1.7);
+  \draw[mv] (3.5,1.1) -- (3.5,1.7);
+  \draw[soft] (0.3,-0.15) rectangle (4.1,0.35);
+  \draw[fl] (4.15,2.02) .. controls (4.75,2.02) and (4.75,0.1) .. (4.15,0.1);
+  \node[font=\tiny,anchor=north] at (2.2,-0.2) {rotate about the vertical axis};
+\end{scope}
+
+% (c) circular Halbach-net foot, top view
+\begin{scope}[shift={(12.0,0)}]
+  \node[ttl] at (-0.1,3.0) {(c) Circular net (top view)};
+  \def\R{1.35}
+  \begin{scope}[shift={(2.25,1.05)}]
+    \foreach \a in {0,60,...,300}{
+      \fill[matSoft] (0,0) -- (\a+6:\R) arc (\a+6:\a+54:\R) -- cycle;
+      \draw[black!60,line width=0.3pt] (0,0) -- (\a+6:\R) arc (\a+6:\a+54:\R) -- cycle;
+    }
+    \foreach \a/\s in {0/hard,60/semi,120/hard,180/semi,240/hard,300/semi}{
+      \begin{scope}[rotate=\a]
+        \draw[\s] (0.15,-0.1) rectangle (\R-0.05,0.1);
+      \end{scope}
+    }
+    \draw[coil] (0,0) circle (0.12);
+    \draw[black!70,line width=0.5pt] (0,0) circle (\R+0.05);
+  \end{scope}
+  \node[font=\tiny,anchor=north] at (2.25,-0.4) {alternating hard and switchable blocks};
+\end{scope}
+
+% (d) switchable-polarity stack
+\begin{scope}[shift={(0,-3.7)}]
+  \node[ttl] at (-0.1,3.0) {(d) Switchable polarity};
+  \draw[soft] (0.2,0.75) rectangle (0.7,1.85);
+  \draw[soft] (3.9,0.75) rectangle (4.4,1.85);
+  \draw[hard] (0.7,0.75) rectangle (1.75,1.85);
+  \draw[semi] (1.75,0.75) rectangle (3.15,1.85);
+  \draw[hard] (3.15,0.75) rectangle (3.9,1.85);
+  \draw[coil] (1.7,0.6) rectangle (3.2,2.0);
+  \draw[mv] (0.85,1.3) -- (1.6,1.3);
+  \draw[mv] (3.75,1.3) -- (3.3,1.3);
+  \draw[mv] (1.95,1.3) -- (2.95,1.3);
+  \node[font=\tiny,anchor=north] at (2.3,0.45) {reversing the middle block swaps strong and weak end};
+\end{scope}
+
+% (e) planar bilayer thin film
+\begin{scope}[shift={(6.0,-3.7)}]
+  \node[ttl] at (-0.1,3.0) {(e) Planar bilayer};
+  \draw[soft] (0.3,0.5) rectangle (4.3,0.85);          % substrate
+  \draw[hard] (0.6,0.85) rectangle (4.0,1.05);         % CoPt disc
+  \draw[semi] (1.0,1.05) rectangle (3.6,1.45);         % alnico/PDMS
+  \draw[mv,black] (0.7,1.8) -- (1.8,1.8);
+  \node[font=\tiny,anchor=west] at (1.9,1.8) {external pulse field};
+  \node[font=\tiny,anchor=north] at (2.3,0.4) {no coil on the chip};
+\end{scope}
+
+% (f) compliant composite
+\begin{scope}[shift={(12.0,-3.7)}]
+  \node[ttl] at (-0.1,3.0) {(f) Polymer composite};
+  \draw[mag,fill=matSoft!35,rounded corners=3pt] (0.5,0.55) rectangle (4.1,1.95);
+  \pgfmathsetseed{11}
+  \foreach \i in {1,...,34}{
+    \pgfmathsetmacro{\px}{0.65+rnd*3.3}
+    \pgfmathsetmacro{\py}{0.7+rnd*1.1}
+    \fill[matSemi!80] (\px,\py) circle (0.055);
+  }
+  \foreach \i in {1,...,10}{
+    \pgfmathsetmacro{\px}{0.65+rnd*3.3}
+    \pgfmathsetmacro{\py}{0.7+rnd*1.1}
+    \fill[matHard!85] (\px,\py) circle (0.055);
+  }
+  \draw[coil] (0.25,0.35) rectangle (4.35,2.15);
+  \node[font=\tiny,anchor=north] at (2.3,0.3) {coil external to the body};
+\end{scope}
+
+% legend
+\begin{scope}[shift={(0.2,-4.75)}]
+  \draw[hard] (0,0) rectangle (0.35,0.2); \node[anchor=west] at (0.4,0.1) {fixed, high coercivity};
+  \draw[semi] (3.1,0) rectangle (3.45,0.2); \node[anchor=west] at (3.5,0.1) {switchable, low coercivity};
+  \draw[soft] (6.5,0) rectangle (6.85,0.2); \node[anchor=west] at (6.9,0.1) {soft iron or steel};
+  \draw[coil] (9.6,0) rectangle (9.95,0.2); \node[anchor=west] at (10.0,0.1) {coil};
+  \draw[mv,black] (11.2,0.1) -- (11.7,0.1); \node[anchor=west] at (11.8,0.1) {magnetization};
+\end{scope}
+\end{tikzpicture}

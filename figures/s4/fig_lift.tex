@@ -1,0 +1,11 @@
+% Fig. s4-d: Oliva and Faranda energy per activation vs hold time (Table 1 of oliva_energy_2023)
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=0.62\columnwidth, xlabel={Hold time per activation (s)},
+  ylabel={Energy per activation (kWh)}, xmin=40, xmax=200, ymin=0, ymax=0.9, xtick={60,120,180},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize}, legend style={font=\tiny, at={(0.03,0.97)}, anchor=north west, draw=none, fill=none}]
+\addplot[color=cVerm, mark=square*, thick] coordinates {(60,0.272) (120,0.544) (180,0.800)};
+\addplot[color=cBlue, mark=*, thick] coordinates {(60,0.060) (120,0.060) (180,0.060)};
+\addplot[color=cGreen, mark=triangle*, thick] coordinates {(60,0.040) (120,0.040) (180,0.040)};
+\legend{Electromagnet, EPM lifter (with pick-up stage), EPM lifter (direct full magnetization)}
+\end{axis}
+\end{tikzpicture}

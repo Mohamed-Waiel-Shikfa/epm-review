@@ -1,0 +1,52 @@
+%% EPM review. Working copy of bare_jrnl_transmag.tex (IEEEtran v1.8b, IEEE Transactions on Magnetics mode).
+%% Build: latexmk -pdf main.tex   (BibTeX with IEEEtran.bst; refs_ctl.bib sets the TMAG et al. rule)
+\documentclass[journal,transmag]{IEEEtran}
+\input{preamble}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{Electropermanent Magnets: A Review of Physics, Modeling, Devices, and Applications}
+
+\author{\IEEEauthorblockN{Mohamed Waiel Shikfa}
+\IEEEauthorblockA{Carnegie Mellon University in Qatar, Doha, Qatar}% <-this % stops an unwanted space
+\thanks{Corresponding author: M. W. Shikfa (e-mail: mshikfa@andrew.cmu.edu).}}
+
+\markboth{IEEE Transactions on Magnetics}%
+{Shikfa: Electropermanent Magnets: A Review of Physics, Modeling, Devices, and Applications}
+
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+\input{sections/s00_abstract}
+\end{abstract}
+\begin{IEEEkeywords}
+\input{sections/s00_keywords}
+\end{IEEEkeywords}}
+
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+\IEEEpeerreviewmaketitle
+
+\input{sections/s00_toc}
+\input{sections/s0_intro}
+\input{sections/s1_physics}
+\input{sections/s2_simulation}
+\input{sections/s3_devices}
+\input{sections/s4_applications}
+\input{sections/s5_outlook}
+\input{sections/s6_conclusion}
+
+\appendices
+\input{sections/appendix_glossary}
+
+\section*{Acknowledgment}
+\input{sections/s99_acknowledgment}
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,refs_ctl,refs}
+
+\begin{IEEEbiographynophoto}{Mohamed Waiel Shikfa}
+\input{sections/s99_biography}
+\end{IEEEbiographynophoto}
+
+\end{document}

@@ -1,0 +1,18 @@
+% Review map: the four axes as a design loop, each with its main sub-topics.
+\begin{tikzpicture}[
+  ax/.style={draw, rounded corners=2pt, minimum width=3.7cm, minimum height=0.62cm, font=\footnotesize\bfseries, align=center},
+  sub/.style={font=\scriptsize, align=left, text width=3.7cm},
+  arr/.style={-{Stealth[length=2mm]}, thick, cGrey}]
+\node[ax, fill=matSemi!20] (p) at (0,0) {Physics [\ref{sec:s1}]};
+\node[sub, below=0.05cm of p] (ps) {B--H loops, switching window,\\ load lines, alnico coercivity,\\ partial states, scaling laws};
+\node[ax, fill=cGreen!20] (m) at (5.0,0) {Modeling [\ref{sec:s2}]};
+\node[sub, below=0.05cm of m] (ms) {closed forms, magnetic circuits,\\ FEM, Preisach / Jiles--Atherton,\\ pulse circuits, eddy, homogenization};
+\node[ax, fill=matHard!20] (a) at (0,-2.6) {Applications [\ref{sec:s4}]};
+\node[sub, below=0.05cm of a] (as) {connectors, climbing, lifting,\\ valves and MR fluids, haptics,\\ space, medical, antennas};
+\node[ax, fill=matCoil!25] (d) at (5.0,-2.6) {Devices [\ref{sec:s3}]};
+\node[sub, below=0.05cm of d] (ds) {materials, geometry, coil, drive,\\ fabrication, thermal limits,\\ measured force and energy};
+\draw[arr] (p.east) -- node[above, font=\tiny, text=black]{predict} (m.west);
+\draw[arr] (ms.south) -- node[right, font=\tiny, text=black]{build, measure} (d.north);
+\draw[arr] (d.west) -- node[above, font=\tiny, text=black]{deploy} (a.east);
+\draw[arr] (a.north) -- node[left, font=\tiny, text=black, align=right]{requirements\\ (force, gap, rate)} (ps.south);
+\end{tikzpicture}

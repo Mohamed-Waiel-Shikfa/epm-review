@@ -1,0 +1,53 @@
+% Shared preamble for the EPM review. Owned by the integrator; section authors request changes, never edit.
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../figures/}}
+\usepackage{booktabs,multirow,array,tabularx,threeparttable}
+\usepackage{stfloats}            % bottom placement of two-column floats
+\usepackage[per-mode=symbol,detect-all]{siunitx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,patterns,decorations.pathreplacing,
+  decorations.markings,fit,backgrounds,shadows,matrix,trees}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
+\usepackage[siunitx]{circuitikz}
+\usepackage{forest}
+\useforestlibrary{edges}
+\usepackage[hidelinks]{hyperref}
+
+% Palette (Okabe-Ito, colour-blind safe; prints legibly in grey)
+\definecolor{cBlue}{HTML}{0072B2}
+\definecolor{cOrange}{HTML}{E69F00}
+\definecolor{cGreen}{HTML}{009E73}
+\definecolor{cVerm}{HTML}{D55E00}
+\definecolor{cSky}{HTML}{56B4E9}
+\definecolor{cPurple}{HTML}{CC79A7}
+\definecolor{cYellow}{HTML}{F0E442}
+\definecolor{cGrey}{HTML}{6E6E6E}
+% Material colours used consistently in every schematic
+\colorlet{matHard}{cVerm}      % high-coercivity magnet (NdFeB)
+\colorlet{matSemi}{cBlue}      % low-coercivity, switchable magnet (AlNiCo)
+\colorlet{matSoft}{cGrey!45}   % soft iron pole pieces, yoke, keeper
+\colorlet{matCoil}{cOrange}    % copper coil
+
+% Units and symbols (SI everywhere; J = mu0 M in tesla)
+\sisetup{range-phrase=--,range-units=single,product-units=single}
+\DeclareSIUnit\ohm{\ensuremath{\Omega}}  % text-mode ohm glyph is missing in the IEEEtran Times setup
+\newcommand{\muz}{\mu_0}
+\newcommand{\Br}{B_\mathrm{r}}
+\newcommand{\Hc}{H_\mathrm{c}}
+\newcommand{\Hcj}{H_\mathrm{cJ}}
+\newcommand{\Hcb}{H_\mathrm{cB}}
+\newcommand{\BHmax}{(BH)_\mathrm{max}}
+\newcommand{\Nd}{N_\mathrm{d}}
+\newcommand{\EPM}{EPM}
+\newcommand{\AlNiCo}{AlNiCo}
+\newcommand{\NdFeB}{Nd-Fe-B}
+
+% Section-file convenience: a reader-facing "key takeaway" box (use sparingly, at most one per section)
+\newcommand{\takeaway}[1]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\small\textit{Key idea.} #1}}\par\smallskip}
+
+\hyphenation{electro-permanent magneto-rheological hys-ter-esis}

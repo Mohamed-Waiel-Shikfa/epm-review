@@ -1,0 +1,53 @@
+% Fig. s1-a: ON/OFF cross-section of a parallel EPM (original schematic).
+% Geometry follows the arrangement described in Knaian [thesis, Ch. 3, Fig. 3-1]; flux paths are drawn by hand.
+\newcommand{\epmbody}{%
+  % keeper
+  \fill[matSoft] (-0.3,-0.75) rectangle (5.3,-0.25);
+  \node[font=\scriptsize,anchor=north] at (2.5,-0.8) {keeper (soft iron)};
+  % pole pieces
+  \fill[matSoft] (0,0) rectangle (0.8,3.1);
+  \fill[matSoft] (4.2,0) rectangle (5,3.1);
+  \draw (0,0) rectangle (0.8,3.1);
+  \draw (4.2,0) rectangle (5,3.1);
+  % rods
+  \fill[matHard!75] (0.8,2.0) rectangle (4.2,2.9);
+  \fill[matSemi!75] (0.8,1.0) rectangle (4.2,1.9);
+  \draw (0.8,2.0) rectangle (4.2,2.9);
+  \draw (0.8,1.0) rectangle (4.2,1.9);
+  \node[font=\scriptsize,white] at (3.0,2.35) {Nd-Fe-B (hard)};
+  \node[font=\scriptsize,white] at (3.0,1.55) {alnico (semi-hard)};
+  % coil (cut view: copper turns above and below the stack)
+  \foreach \x in {1.3,1.6,...,3.7}{
+    \draw[matCoil,thick] (\x,0.78) circle (0.07);
+    \draw[matCoil,thick] (\x,3.12) circle (0.07);}
+  \node[font=\scriptsize,matCoil!70!black,anchor=south] at (2.5,3.3) {coil (turns cut open)};
+  \node[font=\scriptsize,anchor=south] at (0.4,3.15) {pole};
+  \node[font=\scriptsize,anchor=south] at (4.6,3.15) {pole};
+}
+\begin{tikzpicture}[scale=0.95,>=Stealth,every node/.style={transform shape}]
+% ---------- ON ----------
+\begin{scope}
+  \epmbody
+  % magnetization arrows
+  \draw[->,very thick,white] (1.1,2.35) -- (1.9,2.35);
+  \draw[->,very thick,white] (1.1,1.55) -- (1.9,1.55);
+  % flux loops (outer through Nd-Fe-B, inner through alnico), closing via keeper
+  \draw[thick,cBlue!60!black,rounded corners=6pt,postaction={decorate,decoration={markings,mark=between positions 0.08 and 0.98 step 0.16 with {\arrow{Stealth[length=4.5pt]}}}}]
+     (2.5,2.78) -- (4.6,2.78) -- (4.6,-0.35) -- (0.4,-0.35) -- (0.4,2.78) -- (2.5,2.78);
+  \draw[thick,cBlue!60!black,rounded corners=6pt,postaction={decorate,decoration={markings,mark=between positions 0.08 and 0.98 step 0.16 with {\arrow{Stealth[length=4.5pt]}}}}]
+     (2.5,1.12) -- (4.35,1.12) -- (4.35,-0.55) -- (0.65,-0.55) -- (0.65,1.12) -- (2.5,1.12);
+  \node[font=\small\bfseries] at (2.5,-1.5) {(a) ON: magnets parallel};
+  \node[font=\scriptsize,align=center] at (2.5,-2.0) {flux crosses the keeper, holds load};
+\end{scope}
+% ---------- OFF ----------
+\begin{scope}[xshift=7.0cm]
+  \epmbody
+  \draw[->,very thick,white] (1.1,2.35) -- (1.9,2.35);
+  \draw[->,very thick,white] (1.9,1.55) -- (1.1,1.55);
+  % internal loop
+  \draw[thick,cBlue!60!black,rounded corners=6pt,postaction={decorate,decoration={markings,mark=between positions 0.08 and 0.98 step 0.16 with {\arrow{Stealth[length=4.5pt]}}}}]
+     (2.5,2.78) -- (4.6,2.78) -- (4.6,1.12) -- (2.5,1.12) -- (0.4,1.12) -- (0.4,2.78) -- (2.5,2.78);
+  \node[font=\small\bfseries] at (2.5,-1.5) {(b) OFF: magnets antiparallel};
+  \node[font=\scriptsize,align=center] at (2.5,-2.0) {flux circulates inside, keeper released};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% Fabrication taxonomy (forest). Scale = typical device size; maturity = what the cited work demonstrated.
+\begin{forest}
+  for tree={font=\scriptsize,grow'=east,draw=black!55,rounded corners=1.5pt,line width=0.4pt,
+    edge={black!55},l sep=7pt,s sep=3pt,inner sep=2.5pt,anchor=west,align=left,fit=band,
+    parent anchor=east,child anchor=west},
+  [{EPM fabrication\\route},fill=matSoft!60,align=center
+    [{Discrete parts, hand-assembled\\\textit{mm to dm; lab prototypes, some products}},fill=matSemi!25
+      [{Ground rods, wire-EDM poles, wound coil, epoxy \cite{knaian_electropermanent_2010,gilpin_robot_2010,ward_design_2012}}]
+      [{Flex-PCB frame with cast brass, or rolled PCB \cite{gilpin_robot_2010,ceron_towards_2019}}]
+      [{Cast alnico, potted coils, steel keepers \cite{marchese_coordinated_2012,qin_electropermanent_2020,hong_agile_2022}}]
+    ]
+    [{Batch microfabrication\\\textit{$\mu$m to mm; proof of concept}},fill=matHard!25
+      [{SU-8 mold, electroplated CoPt, anneal, screen-printed alnico/PDMS \cite{wang_microfabricated_2021,wang_ultra-thick_2019,wang_patterning_2019}}]
+      [{Punched bonded-powder cores between steel shunts \cite{velez_batch-fabrication_2018}}]
+    ]
+    [{Printed or cast composites\\\textit{mm to cm; proof of concept}},fill=matCoil!25
+      [{SLS TPU with Nd-Fe-B, alnico 38 and FeSi powders \cite{tarabay_4d_2025}}]
+      [{Silicone with alnico and Nd-Fe-B powders, external coil \cite{johnson_compliant_2024,zhang_epmmre_2021}}]
+    ]
+  ]
+\end{forest}

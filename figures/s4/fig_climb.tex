@@ -1,0 +1,38 @@
+% Fig. s4-c: adhesion units and climbing robots. (a) force vs unit mass, (b) force vs robot mass.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.6cm}, width=0.43\textwidth, height=0.42\textwidth,
+  xmode=log, ymode=log, tick label style={font=\scriptsize}, label style={font=\scriptsize}, title style={font=\scriptsize}, clip=true]
+\nextgroupplot[title={(a) Per adhesion unit}, xlabel={Adhesion-unit mass (kg)}, ylabel={Holding force (N)}, xmin=0.012, xmax=2, ymin=10, ymax=3000]
+\addplot[domain=0.012:2, samples=2, draw=cGrey!60, dashed] {100*x} node[pos=0.88, above, sloped, font=\scriptsize, text=cGrey]{100 N/kg};
+\addplot[domain=0.012:2, samples=2, draw=cGrey!60, dashed] {1000*x} node[pos=0.74, above, sloped, font=\scriptsize, text=cGrey]{1\,000 N/kg};
+\addplot[domain=0.012:2, samples=2, draw=cGrey!60, dashed] {10000*x} node[pos=0.50, above, sloped, font=\scriptsize, text=cGrey]{10\,000 N/kg};
+\addplot[only marks, mark=square*, mark size=2.4pt, color=cVerm] coordinates {(0.096,82.2) (0.169,535.4) (1.01,316) (0.073,416) (0.072,122.25)};
+\addplot[only marks, mark=square, mark size=2.6pt, color=cVerm, thick] coordinates {(0.272,1000)};
+\addplot[only marks, mark=triangle*, mark size=2.8pt, color=cBlue] coordinates {(0.0971,57) (0.046,142) (0.017,146) (0.13,23) (0.6,65)};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:0.108,82) {Ward};
+\node[font=\scriptsize, anchor=south east, inner sep=1pt] at (axis cs:0.16,600) {Hong};
+\node[font=\scriptsize, anchor=south west, inner sep=1pt] at (axis cs:0.285,1050) {Li};
+\node[font=\scriptsize, anchor=east, inner sep=1pt] at (axis cs:0.066,430) {Yamazaki};
+\node[font=\scriptsize, anchor=south east, inner sep=1pt] at (axis cs:1.0,350) {Zhang};
+\node[font=\scriptsize, anchor=south west, inner sep=1pt] at (axis cs:0.076,135) {Shimizu};
+\node[font=\scriptsize, anchor=north, inner sep=1pt] at (axis cs:0.097,49) {Tavakoli, Rom\~ao};
+\node[font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:0.031,175) {Rochat};
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (axis cs:0.15,23) {Yoon};
+\node[font=\scriptsize, anchor=north, inner sep=1pt] at (axis cs:0.6,56) {Bu};
+\nextgroupplot[title={(b) Against robot mass}, xlabel={Robot (or module) mass (kg)}, ylabel={Holding force (N)}, xmin=0.7, xmax=30, ymin=30, ymax=3000]
+\addplot[domain=0.7:30, samples=2, draw=cGrey!60, dashed] {9.81*x} node[pos=0.8, below, sloped, font=\scriptsize, text=cGrey]{1\,$mg$};
+\addplot[domain=0.7:30, samples=2, draw=cGrey!60, dashed] {98.1*x} node[pos=0.25, above, sloped, font=\scriptsize, text=cGrey]{10\,$mg$};
+\addplot[only marks, mark=square*, mark size=2.4pt, color=cVerm] coordinates {(11.3,380) (5.53,147) (8,535.4) (1.5,122.25) (2.98,300) (3.0,416)};
+\addplot[only marks, mark=square, mark size=2.6pt, color=cVerm, thick] coordinates {(18,1000)};
+\addplot[only marks, mark=triangle*, mark size=2.8pt, color=cBlue] coordinates {(3.8,65) (1.0,56.5)};
+\node[font=\scriptsize, anchor=north west, inner sep=1pt] at (axis cs:12,360) {Leuthard};
+\node[font=\scriptsize, anchor=north, inner sep=1pt] at (axis cs:5.5,130) {Bandyopadhyay};
+\node[font=\scriptsize, anchor=east, inner sep=1pt] at (axis cs:7.4,560) {Hong};
+\node[font=\scriptsize, anchor=south west, inner sep=1pt] at (axis cs:18.5,1050) {Li};
+\node[font=\scriptsize, anchor=south west, inner sep=1pt] at (axis cs:1.6,132) {Shimizu};
+\node[font=\scriptsize, anchor=east, inner sep=1pt] at (axis cs:2.7,280) {Akahori};
+\node[font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:3.0,470) {Yamazaki};
+\node[font=\scriptsize, anchor=north, inner sep=1pt] at (axis cs:3.8,56) {Bu};
+\node[font=\scriptsize, anchor=north, inner sep=1pt] at (axis cs:1.0,50) {Rom\~ao};
+\end{groupplot}
+\end{tikzpicture}

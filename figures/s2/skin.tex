@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{loglogaxis}[width=\columnwidth, height=5.2cm, xlabel={Equivalent frequency (Hz)}, ylabel={Skin depth (mm)},
+  xmin=10, xmax=1e5, ymin=0.3, ymax=300, grid=both, grid style={black!10},
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east, fill=white, draw=black!30},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize}, thick, no markers, domain=10:1e5, samples=40]
+\addplot[cVerm]  {1000*sqrt(1.54e-6/(pi*x*4*pi*1e-7))};
+\addlegendentry{Nd-Fe-B, axial (1.54\,\textmu$\Omega$m)}
+\addplot[cOrange,dashed] {1000*sqrt(1.28e-6/(pi*x*4*pi*1e-7))};
+\addlegendentry{Nd-Fe-B, transverse (1.28)}
+\addplot[cBlue] {1000*sqrt(0.6e-6/(pi*x*4*pi*1e-7))};
+\addlegendentry{alnico-like (0.6)}
+\draw[black!60, dashed] (axis cs:10,1.6) -- (axis cs:1e5,1.6);
+\node[font=\scriptsize, anchor=north west] at (axis cs:11,1.55) {1.6-mm rod diameter \cite{knaian_electropermanent_2010}};
+\end{loglogaxis}
+\end{tikzpicture}

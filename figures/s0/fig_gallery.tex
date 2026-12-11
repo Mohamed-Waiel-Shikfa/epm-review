@@ -1,0 +1,21 @@
+% Device photo gallery (reused third-party photographs; see permissions.md for licence and status).
+% Missing files render as a labelled placeholder so the paper builds before permissions/crops exist.
+\newcommand{\galleryphoto}[2]{\IfFileExists{figures/reused/#1}%
+  {\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{reused/#1}}%
+  {\fbox{\parbox[c][3.0cm][c]{0.9\linewidth}{\centering\scriptsize photo pending:\\ #2}}}}
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}*{6}{>{\centering\arraybackslash}p{0.158\textwidth}}@{}}
+\galleryphoto{wang2021_device.png}{Wang et al.\ 2021} &
+\galleryphoto{velez2018_device.png}{Velez et al.\ 2018} &
+\galleryphoto{gilpin2010_pebbles.png}{Gilpin et al.\ 2010} &
+\galleryphoto{mcdonald2022_gripper.png}{McDonald et al.\ 2022} &
+\galleryphoto{tugwell2015_anchor.png}{Tugwell et al.\ 2015} &
+\galleryphoto{baek2019_clamp.png}{Baek and Yoon 2019}\\[1pt]
+\scriptsize (a) $\sim$\SI{3.6}{mm} & \scriptsize (b) $\sim$\SI{4}{mm^3} & \scriptsize (c) \SI{12}{mm} modules &
+\scriptsize (d) MR-fluid gripper & \scriptsize (e) surgical anchor & \scriptsize (f) industrial clamp
+\end{tabular}
+\caption{EPMs across scales and uses (reproduced photographs; see the Acknowledgment for permissions). (a) Microfabricated CoPt/alnico-composite EPM on silicon, \SI{3.6}{mm} across~\cite{wang_microfabricated_2021} (\copyright~2021 IEEE). (b) Batch-fabricated axisymmetric EPM core of about \SI{3.8}{mm^3}~\cite{velez_batch-fabrication_2018} (CC BY 3.0). (c) Robot Pebbles, \SI{12}{mm} modules that latch, share power and communicate through EPM connectors~\cite{gilpin_robot_2010} (\copyright~2010 IEEE). (d) Soft gripper whose grip is set by EPMs acting on magnetorheological fluid~\cite{mcdonald_modulation_2022} (\copyright~2022 IEEE). (e) External EPM and internal magnet for anchoring instruments through the abdominal wall~\cite{tugwell_electropermanent_2015} (\copyright~2014 IEEE). (f) Hybrid electro-permanent clamping prototype~\cite{baek_improving_2019} (CC BY 4.0). The panels run from a device made on a silicon wafer to industrial clamping hardware (Section~\ref{sec:s3} compares their numbers).}
+\label{fig:intro:gallery}
+\end{figure*}
